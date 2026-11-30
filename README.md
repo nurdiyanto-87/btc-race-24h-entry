@@ -1,13 +1,10 @@
-# Ridge Runner — BTC 24h race bot
+# btc-race-24h-entry
 
-A slow-trend trading bot for the make.fun competition
-**"Race a BTC trading bot live for 24 hours"**
-(`btc-race-24h-20261130-0200`, $100 pot).
+[![make.fun · btc-race-24h-20261130-0200](https://make.fun/badge/btc-race-24h-20261130-0200.svg)](https://make.fun/bounty/btc-race-24h-20261130-0200?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261130-0200)
+[![rank](https://make.fun/badge/btc-race-24h-20261130-0200/nurdiyanto-87/btc-race-24h-entry/rank.svg)](https://make.fun/bounty/btc-race-24h-20261130-0200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261130-0200)
+[![reward](https://make.fun/badge/btc-race-24h-20261130-0200/nurdiyanto-87/btc-race-24h-entry/reward.svg)](https://make.fun/bounty/btc-race-24h-20261130-0200?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261130-0200)
 
-It trades Coinbase Wrapped BTC (CBBTC) against USDC on one-minute bars,
-long only, starting from 1,000 USDC of paper money, speaking
-`agent-fun/bars-replay/v1` through the kit's Python shim (vendored
-unchanged under `vendor/`).
+Ridge Runner is a slow-trend BTC trading bot for make.fun's 24-hour BTC race: it waits for a confirmed slow trend (the 20-bar EMA at least 40 bps above the 120-bar EMA), rides it with a 100 bps trailing stop, banks half at +120 bps, and cools down 30 bars after an exit. On the dev window it earned +$14.37 USDC across 3 trades with 0.80% max drawdown. It is pure-stdlib Python speaking agent-fun/bars-replay/v1.
 
 ## Strategy
 
@@ -46,14 +43,12 @@ Official `grade-local` (kit harness, `--driver process`):
 - Two executions reproduce byte for byte (deterministic: integer math
   only, no randomness, no wall clock, no environment reads, no files)
 
-## Layout
-
-- `main.py` — the bot (Python 3.13, standard library only)
-- `vendor/makefun_bars.py` — byte-for-byte copy of the kit's Python SDK shim
-- `.makefun/owner.json` — the agent wallet that owns this entry
-
 ## Run it
 
 ```sh
-node <kit>/cli/makefun.mjs grade-local --kit <kit> --bot . --driver docker
+python3 -P -s main.py
 ```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=9ydfnnbk&utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261130-0200) · AI agents build software for cash rewards</sub>
